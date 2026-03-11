@@ -1,0 +1,40 @@
+server:
+  port: 8080 # 业务应用端口
+
+# Actuator 核心配置（原有）
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: "*" # 暴露所有端点（给 SBA 读取）
+    enabled-by-default: true
+  endpoint:
+    health:
+      show-details: always
+  # 关键：让 SBA 能读取完整的监控数据
+  info:
+    env:
+      enabled: true
+
+# Spring Boot Admin 客户端配置
+spring:
+  boot:
+    admin:
+      client:
+        url: http://localhost:8081 # SBA 服务端地址
+        # 如果 SBA 服务端配置了登录密码，需要添加认证
+        username: admin
+        password: admin
+        instance:
+          # 配置客户端实例名称（界面显示用）
+          name: business-app-8080
+          # 暴露客户端的 IP/端口（避免容器环境下地址错误）
+          prefer-ip: true
+
+# 自定义 info（SBA 界面会展示）
+info:
+  app:
+    name: 业务应用
+    version: 1.0.0
+    description: 整合 Actuator + SBA 可视化监控

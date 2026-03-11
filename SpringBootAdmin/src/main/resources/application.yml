@@ -1,0 +1,18 @@
+server:
+  port: 8081 # SBA 服务端端口（避免和客户端冲突）
+
+# 可选：配置 SBA 界面的登录权限
+spring:
+  security:
+    user:
+      name: admin       # 登录用户名
+      password: admin   # 登录密码
+
+# SBA 服务端配置（可选）
+boot:
+  admin:
+    server:
+      # 关闭通知（新手可先关闭，避免额外配置）
+      notify:
+        mail:
+          enabled: false
