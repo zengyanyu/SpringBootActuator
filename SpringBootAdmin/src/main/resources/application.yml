@@ -9,10 +9,13 @@ spring:
       password: admin   # 登录密码
 
 # SBA 服务端配置（可选）
-boot:
-  admin:
-    server:
-      # 关闭通知（新手可先关闭，避免额外配置）
-      notify:
-        mail:
-          enabled: false
+  boot:
+    admin:
+      ui:
+        brand: '<img src="assets/img/icon-spring-boot-admin.svg"><span>执行者 监控平台</span>'
+        title: 'Spring Boot Admin custom'
+      server:
+        # 关闭通知（新手可先关闭，避免额外配置）
+        notify:
+          mail:
+            enabled: false
